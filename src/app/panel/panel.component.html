@@ -1,0 +1,516 @@
+<div class="container">
+  <nav class="navbar">
+    <!-- Bottom right: Navigation links + search bar -->
+    <nav class="navbar">
+      <!-- Left side: Logo -->
+      <div class="navbar-left">
+        <img src="assets/pic/jensol.jpg" alt="Logo" class="logo" />
+      </div>
+
+      <!-- Hamburger Menu (visible on mobile) -->
+      <div class="hamburger" (click)="toggleMenu()">
+        <i class="fa fa-bars"></i>
+      </div>
+
+      <!-- Right side -->
+      <div class="navbar-right" [class.active]="menuOpen">
+        <!-- Top info -->
+        <div class="top-info">
+          <div class="contact-info">
+            <span
+              ><i class="fa fa-phone"></i> (+91) 9092285347 | 9442742019 |
+              9342129565</span
+            >
+            <span
+              ><i class="fa fa-envelope"></i> jensolagritech2019@gmail.com</span
+            >
+          </div>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fa fa-facebook"></i></a>
+            <a
+              href="https://www.instagram.com/jensol_agritech?igsh=NTQ2cjIxNmo3ZzJn"
+              target="_blank"
+            >
+              <i class="fa fa-instagram"></i>
+            </a>
+            <a
+              href="https://youtube.com/@jensolagritech-2019?si=xFrJ-PJdH5mtgpAv"
+              target="_blank"
+            >
+              <i class="fa fa-youtube"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom Menu -->
+        <div class="bottom-menu" [class.active]="menuOpen">
+          <ul class="nav-links">
+            <li>
+              <a href="#" (click)="scrollToSection('about', $event)">About</a>
+            </li>
+            <li><a href="#">Home</a></li>
+            <li class="dropdown">
+              <a href="#" class="dropbtn">Products ▾</a>
+              <ul class="dropdown-content">
+                <li>
+                  <a href="#" (click)="scrollToSection('pv-model', $event)"
+                    >PV Model</a
+                  >
+                </li>
+                <li>
+                  <a href="#" (click)="scrollToSection('battery', $event)"
+                    >Battery</a
+                  >
+                </li>
+                <li>
+                  <a href="#" (click)="scrollToSection('inverter', $event)"
+                    >Inverter</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li>
+              <a href="#" (click)="scrollToSection('contacts', $event)"
+                >Contacts</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </nav>
+
+  <div class="slider-container">
+    <div class="slider">
+      <img
+        [src]="slides[currentIndex].image"
+        [alt]="slides[currentIndex].alt"
+        class="slide-image"
+      />
+    </div>
+
+    <button class="nav prev" (click)="prev()">&#10094;</button>
+    <button class="nav next" (click)="next()">&#10095;</button>
+
+    <div class="indicators">
+      <span
+        *ngFor="let slide of slides; let i = index"
+        [class.active]="i === currentIndex"
+        (click)="goToSlide(i)"
+      >
+      </span>
+    </div>
+  </div>
+
+  <div class="about" id="about">
+    <section class="section-top-65 section-md-top-105" id="about">
+      <div class="container">
+        <h3>Who We Are</h3>
+        <p class="font-size-12">Team of alternative energy specialists</p>
+        <hr class="hr offset-top-45" />
+        <div class="row justify-content-sm-center offset-top-40">
+          <div class="col-md-11">
+            <p class="h6 font-default">
+              Electrawise Energy, based in Theni, is your trusted partner in
+              harnessing the power of the sun. With a strong network of channel
+              partners and over 1000 satisfied customers, we're committed to
+              providing reliable and efficient solar solutions. Our mission is
+              to empower individuals and businesses to embrace sustainable
+              energy and reduce their carbon footprint.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div
+    class="about-container container-fluid"
+    style="width: 90%; margin-top: 20px"
+  >
+    <div class="row align-items-center text-center" style="margin-top: 30px">
+      <div class="col-md-8">
+        <h6>
+          India's agriculture sector is heavily dependent on monsoons for
+          natural irrigation. Pumps are used as an artificial means to provide
+          water for irrigation. Farmers rely on grid electricity or diesel
+          gen-sets to run the pump, which leads to huge delays and economic
+          stress. Hence, for our farmers, an effective irrigation system such as
+          <b class="highlight-text">the Solar Water Pump is a great boon.</b> It
+          increases their crop yield by ensuring a reliable and perennial supply
+          of water to their fields.
+        </h6>
+      </div>
+      <div class="col-md-4 d-flex justify-content-center">
+        <img
+          src="assets/pic/ima1.jpg"
+          alt="Solar Water Pump"
+          class="img-fluid custom-img-size"
+        />
+      </div>
+    </div>
+
+    <div class="row align-items-center text-center">
+      <div class="col-md-4 d-flex justify-content-center">
+        <img
+          src="assets/pic/ima2.jpg"
+          alt="Solar Water Pump"
+          class="img-fluid custom-img-size"
+        />
+      </div>
+      <div class="col-md-8">
+        <h6>
+          A solar water pump is an application of photovoltaic technology which
+          <b class="highlight-text">Solar energy into electricity</b> to run the
+          pumping system thereby, replacing erratic grid supply and
+          pollution-causing diesel-powered versions. The solar water pump is
+          powered by solar modules that helps draw surface or ground water out
+          for irrigation.
+        </h6>
+      </div>
+    </div>
+
+    <div class="row align-items-center text-center">
+      <div class="col-md-8">
+        <h6>
+          <b class="highlight-text">JENSOL</b> offers both DC and AC range of
+          Solar Water Pumps in both Surface and Submersible categories. These
+          pumps help reduce farmers’ dependency on expensive fuels and their
+          maintenance costs as opposed to conventional irrigation systems
+        </h6>
+      </div>
+      <div class="col-md-4 d-flex justify-content-center">
+        <img
+          src="assets/pic/ima3.jpg"
+          alt="Solar Water Pump"
+          class="img-fluid custom-img-size"
+        />
+      </div>
+    </div>
+
+    <div class="row align-items-center text-center">
+      <div class="col-md-4 d-flex justify-content-center">
+        <img
+          src="assets/pic/v2solar.jpg"
+          alt="Solar Water Pump"
+          class="img-fluid custom-img-size"
+        />
+      </div>
+      <div class="col-md-8">
+        <h6>
+          <b class="highlight-text">A rooftop solar photovoltaic (PV)</b> system
+          converts sunlight into electricity using panels mounted on your home's
+          roof. It's grid-connected (on-grid) in most cases, allowing you to use
+          solar power during the day, draw from the grid at night, and sell
+          excess power back via net metering.
+        </h6>
+      </div>
+    </div>
+  </div>
+
+  <hr class="hr offset-top-45" />
+
+  <div class="container">
+    <div id="pv-model" class="section-card">
+      <h2>{{ pvModelDetails.title }}</h2>
+      <img [src]="pvModelDetails.image" alt="Solar Panels" />
+      <p>{{ pvModelDetails.description }}</p>
+    </div>
+
+    <div id="water-pump" class="section-card">
+      <h2>{{ waterPumpDetails.title }}</h2>
+      <img [src]="waterPumpDetails.image" alt="Solar Water Pump" />
+      <p>{{ waterPumpDetails.description }}</p>
+    </div>
+
+    <div id="inverter" class="section-card">
+      <h2>{{ inverterDetails.title }}</h2>
+      <img [src]="inverterDetails.image" alt="Solar Inverter" />
+      <p>{{ inverterDetails.description }}</p>
+    </div>
+
+    <div id="battery" class="section-card">
+      <h2>{{ batteryDetails.title }}</h2>
+      <img [src]="batteryDetails.image" alt="Solar Battery" />
+      <p>{{ batteryDetails.description }}</p>
+    </div>
+
+    <div id="home-uses" class="section-card">
+      <h2>{{ homeUsesDetails.title }}</h2>
+      <img [src]="homeUsesDetails.image" alt="Solar Home Uses" />
+      <p>{{ homeUsesDetails.description }}</p>
+    </div>
+
+    <div id="home-uses" class="section-card">
+      <h2>{{ homeUsesCCTVDetails.title }}</h2>
+      <img [src]="homeUsesCCTVDetails.image" alt="Solar Home Uses" />
+      <p>{{ homeUsesCCTVDetails.description }}</p>
+    </div>
+
+    <div id="home-uses" class="section-card">
+      <h2>{{ streetlightDetails.title }}</h2>
+      <img [src]="streetlightDetails.image" alt="Solar Home Uses" />
+      <p>{{ streetlightDetails.description }}</p>
+    </div>
+  </div>
+
+  <body>
+    <!-- <h1>Solar Pump Details</h1> -->
+
+    <div class="container my-4">
+      <h2 class="text-center mb-4">Solar Pump Details</h2>
+
+      <!-- Filter Buttons -->
+      <div class="text-center mb-3">
+        <button class="btn btn-primary filter-btn" (click)="filter('all')">
+          All
+        </button>
+        <button
+          class="btn btn-outline-primary filter-btn"
+          (click)="filter('2HP')"
+        >
+          2HP
+        </button>
+        <button
+          class="btn btn-outline-primary filter-btn"
+          (click)="filter('3HP')"
+        >
+          3HP
+        </button>
+        <button
+          class="btn btn-outline-primary filter-btn"
+          (click)="filter('5HP')"
+        >
+          5HP
+        </button>
+        <button
+          class="btn btn-outline-primary filter-btn"
+          (click)="filter('7.5HP')"
+        >
+          7.5HP
+        </button>
+        <button
+          class="btn btn-outline-primary filter-btn"
+          (click)="filter('10HP')"
+        >
+          10HP
+        </button>
+      </div>
+
+      <!-- Split Layout -->
+      <div
+        *ngFor="let pump of filteredPumps"
+        class="row mb-4 align-items-center"
+      >
+        <!-- Left Side: Image -->
+        <div class="col-md-6 text-center">
+          <img
+            [src]="pump.imageUrl"
+            [alt]="pump.title"
+            class="img-fluid rounded shadow pump-img"
+          />
+        </div>
+
+        <!-- Right Side: Details -->
+        <div class="col-md-6">
+          <div class="card p-3 pump-card">
+            <h5>{{ pump.title }}</h5>
+            <p><strong>Module:</strong> {{ pump.module }}</p>
+            <p><strong>Brand:</strong> {{ pump.brand }}</p>
+            <p><strong>HP:</strong> {{ pump.hp }}</p>
+            <p><strong>Head:</strong> {{ pump.head }}m</p>
+            <p><strong>Flow Rate:</strong> {{ pump.flowRate }} LPD</p>
+            <p><strong>Category:</strong> {{ pump.category }}</p>
+            <p><strong>Power:</strong> {{ pump.power }}</p>
+            <p class="price">MRP: {{ pump.price }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div class="container">
+        
+        <div class="card">
+            <h3>2HP 30M MONO DC SOLAR SUB PUMP</h3>
+            <p><strong>Model:</strong> CSPM-020DC-030</p>
+            <p><strong>Brand Name:</strong> Crompton</p>
+            <p><strong>Horse Power:</strong> 2HP</p>
+            <p><strong>Head(m):</strong> 30</p>
+            <p><strong>Flow Rate(LPD):</strong> 68400</p>
+            <p><strong>Power and Plug Description:</strong> Solar Pump</p>
+            <p><strong>Category:</strong> DC</p>
+            <p><strong>Power:</strong> 1800</p>
+            <p class="price">MRP: ₹34300</p>
+        </div>
+     
+        <div class="card">
+            <h3>3HP 30M MONO DC SOLAR SUBMERSIBLE PUMP</h3>
+            <p><strong>Model:</strong> CSPM-030DC-030</p>
+            <p><strong>Brand Name:</strong> Crompton</p>
+            <p><strong>Horse Power:</strong> 3HP</p>
+            <p><strong>Head(m):</strong> 30</p>
+            <p><strong>Flow Rate(LPD):</strong> 114000</p>
+            <p><strong>Power and Plug Description:</strong> Solar Pump</p>
+            <p><strong>Category:</strong> DC</p>
+            <p><strong>Power:</strong> 3000</p>
+            <p class="price">MRP: ₹43700</p>
+        </div>
+       
+        <div class="card">
+            <h3>3HP 50M MONO DC SOLAR SUBMERSIBLE PUMP</h3>
+            <p><strong>Model:</strong> CSPM-030DC-050</p>
+            <p><strong>Brand Name:</strong> Crompton</p>
+            <p><strong>Horse Power:</strong> 3HP</p>
+            <p><strong>Head(m):</strong> 50</p>
+            <p><strong>Flow Rate(LPD):</strong> 69000</p>
+            <p><strong>Power and Plug Description:</strong> Solar Pump</p>
+            <p><strong>Category:</strong> DC</p>
+            <p><strong>Power:</strong> 3000</p>
+            <p class="price">MRP: ₹45800</p>
+        </div>
+    </div> -->
+  </body>
+
+  <footer class="footer" style="margin-top: 20px" id="contacts">
+    <div
+      class="footer-container container-fluid"
+      style="max-width: 1200px; margin: auto; padding: 2rem 1rem"
+    >
+      <div class="footer-top row">
+        <!-- About Company -->
+        <div class="col-md-3 footer-section">
+          <h4>About Us</h4>
+          <p>
+            JENSOL offers innovative Solar Water Pumps and sustainable energy
+            for agriculture with their advanced solar water pumps and irrigation
+            systems. These solutions empower farmers by providing reliable,
+            off-grid water supply—reducing dependence on diesel/electricity,
+            cutting costs, and promoting eco-friendly farming.
+          </p>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="col-md-3 footer-section">
+          <h4>Contact Info</h4>
+          <p style="margin-left: 15px">
+            <i class="fa fa-map-marker"></i> no12 main road, cumbum,Tamilnadu
+          </p>
+          <!-- <p><i class="fa fa-map-marker"></i> 64 Surulimain road, Cumbum, Theni(DT),Tamilnadu,India</p> -->
+          <p style="margin-left: 15px">
+            <i class="fa fa-phone"></i> +91 9092285347 | 9442742019 | 9342129565
+          </p>
+          <!-- <p><i class="fa fa-phone"></i> +91 900000000</p> -->
+          <!-- <p><i class="fa fa-envelope"></i> Abcd@mail.com</p> -->
+          <p style="margin-left: 15px">
+            <i class="fa fa-envelope"></i> jensolagritech2019@gmail.com
+          </p>
+          <!-- <p style="margin-left: 15px">
+            <i class="fa fa-globe"></i> www.jensol.com
+          </p> -->
+        </div>
+
+        <!-- Business Details & Monetary Fields -->
+        <div class="col-md-3 footer-section">
+          <h4>Business Info</h4>
+          <p><strong>GSTIN:</strong> 33FBDPM8180C1ZR</p>
+          <p><strong>PAN:</strong> FBDPM8180C</p>
+          <!-- <p><strong>CIN:</strong> U40100DL2005PTC123456</p> -->
+          <p><strong>Bank Details:</strong></p>
+          <ul style="list-style: none; padding-left: 0">
+            <li><strong>Bank Name:</strong> Indian Bank</li>
+            <li><strong>Account Number:</strong> 7933825488</li>
+            <li><strong>IFSC Code:</strong> IDIB000C133</li>
+            <li><strong>Branch:</strong> Chinnamanur, Theni</li>
+          </ul>
+        </div>
+
+        <!-- Social Media & Newsletter -->
+        <div class="col-md-3 footer-section">
+          <h4>Follow Us</h4>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook" class="social-link"
+              ><i class="fa fa-facebook"></i
+            ></a>
+            <a
+              href="https://www.instagram.com/jensol_agritech?igsh=NTQ2cjIxNmo3ZzJn"
+              target="_blank"
+              (click)="openInNewTab($event)"
+            >
+              <i class="fa fa-instagram"></i>
+            </a>
+
+            <a
+              href="https://youtube.com/@jensolagritech-2019?si=xFrJ-PJdH5mtgpAv"
+              target="_blank"
+              (click)="openInNewTab($event)"
+            >
+              <i class="fa fa-youtube"></i>
+            </a>
+          </div>
+
+          <!-- Newsletter Form (added margin-top for separation) -->
+          <form class="newsletter-form" (ngSubmit)="onSubscribe()">
+            <input
+              type="text"
+              id="newsletter-name"
+              placeholder="Your Name"
+              [(ngModel)]="subscriber.name"
+              class="curved-input"
+              style="border-radius: 35px; height: 40px"
+              name="name"
+              required
+            />
+            <input
+              type="email"
+              id="newsletter-email"
+              placeholder="Your Email Address"
+              [(ngModel)]="subscriber.email"
+              class="curved-input"
+              name="email"
+              required
+            />
+            <input
+              type="tel"
+              id="newsletter-mobile"
+              placeholder="Your Mobile Number"
+              [(ngModel)]="subscriber.mobile"
+              name="mobile"
+              class="curved-input"
+              style="border-radius: 35px; height: 40px"
+              pattern="[0-9]{10}"
+              required
+            />
+            <textarea
+              id="newsletter-remarks"
+              placeholder="Any remarks or message..."
+              [(ngModel)]="subscriber.remarks"
+              name="remarks"
+              class="curved-input"
+              style="
+                border-radius: 15px;
+                height: 80px;
+                width: 100%;
+                margin-top: 10px;
+              "
+            ></textarea>
+            <button type="submit" class="submit-btn">Subscribe</button>
+          </form>
+
+          <!-- Success message -->
+          <div *ngIf="subscribed" class="success">
+            Thank you for subscribing!
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <div class="footer-bottom text-center">
+        <p>
+          © 2025 JENSOL. All rights reserved. | <a href="#">Privacy Policy</a> |
+          <a href="#">Terms of Service</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+</div>

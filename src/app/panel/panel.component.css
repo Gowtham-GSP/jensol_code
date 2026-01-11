@@ -1,0 +1,644 @@
+/* Import Font Awesome CDN in styles or angular.json or index.html for icons */
+
+.container{
+    padding: 0;
+    margin: 0;
+    width: 105%;
+    box-sizing: border-box;
+}
+@media (min-width: 1200px) {
+  .container {
+    max-width: 100% !important;
+  }
+}
+
+/* Logo image styling */
+.navbar-left .logo {
+  height: 100px;          /* Set a fixed height for navbar balance */
+  width: 180px;           /* Maintain aspect ratio */
+  display: block;        /* Remove inline gaps */
+  cursor: pointer;       /* Pointer cursor to indicate clickable */
+  object-fit: contain;   /* Ensure full logo fits inside height */
+  user-select: none;     /* Prevent accidental text selection */
+  transition: transform 0.3s ease; /* Smooth hover scale effect */
+}
+
+/* Optional: Slight scale effect on hover */
+.navbar-left .logo:hover {
+  transform: scale(1.05);
+}
+
+/* Container flex for navbar */
+.navbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  font-family: 'Roboto Condensed', sans-serif;
+  box-sizing: border-box;
+  width: 100%;
+  background-color: #232331;
+}
+
+/* Logo */
+.navbar-left {
+  flex-shrink: 0;
+  margin-bottom: 10px;
+}
+.logo {
+  height: 48px;
+  cursor: pointer;
+}
+
+/* Right side container with vertical stacking */
+.navbar-right {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-left: 2rem;
+}
+
+/* Top info: phone, email and social */
+.top-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
+  font-size: 14px;
+  color: #f3f0f0;
+}
+
+.contact-info span {
+  margin-right: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Social icons spacing */
+.social-icons a {
+  color: #ee2a2a;
+  margin-left: 0.8rem;
+  font-size: 16px;
+  transition: color 0.3s ease;
+}
+.social-icons a:hover {
+  color: #fae4e5; /* primary red tint on hover */
+}
+
+/* Default horizontal menu */
+.bottom-menu {
+  display: flex;
+  justify-content: center;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #fff;
+}
+
+/* Dropdown */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background: #444;
+  list-style: none;
+  padding: 10px;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .bottom-menu {
+    display: none;
+    width: 100%;
+    background: #021639;
+    padding: 10px;
+  }
+
+  .bottom-menu.active {
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Keep links horizontal even on mobile */
+  .nav-links {
+    flex-direction: row;
+    flex-wrap: wrap; /* wrap if too narrow */
+    gap: 15px;
+    justify-content: center;
+  }
+}
+
+
+.slider-container {
+  width: 100vw; 
+  height: 450px;         /* Take the full viewport width */
+  max-width: 100vw;
+  overflow: hidden;
+  position: relative; 
+}
+
+.slider {
+  width: 100%;
+  height: 100%;
+}
+
+.slide-image {
+   width: 100%;
+  height: 100%;       /* Make the image fill the slider's height */
+  object-fit: cover;  /* Crop image to cover the entire area without distortion */
+  display: block;
+}
+
+.nav {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  padding: 12px;
+  border-radius: 50%;
+  background-color: rgba(255,255,255,0.7);
+  border: none;
+  font-size: 1.5rem;
+  color: #333;
+  transform: translateY(-50%);
+  transition: background-color 0.3s ease;
+}
+
+.nav:hover {
+  background-color: rgba(255,255,255,1);
+}
+
+/* Dropdown */
+.nav-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #000;
+  padding: 0.5rem 1rem;
+  display: inline-block;
+}
+
+.nav-links .dropdown:hover > .dropdown-content {
+  display: block;
+}
+
+/* Dropdown content (hidden by default) */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;  /* just below the menu item */
+  left: 0;
+  background-color: white;
+  min-width: 160px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  z-index: 1000;
+  border-radius: 4px;
+  padding: 0.5rem 0;
+}
+
+/* Dropdown menu items */
+.dropdown-content li {
+  width: 100%;
+}
+
+.dropdown-content li a {
+  padding: 0.5rem 1rem;
+  color: #333;
+  display: block;
+  white-space: nowrap;
+}
+
+.dropdown-content li a:hover {
+  background-color: #f2f2f2;
+}
+
+/* Optional: change cursor on dropdown button */
+.dropbtn {
+  cursor: pointer;
+}
+
+/* Responsive or additional styling as needed */
+
+
+.prev {
+  left: 10px;
+}
+
+.next {
+  right: 10px;
+}
+
+.indicators {
+  position: absolute;
+  bottom: 12px;
+  width: 100%;
+  text-align: center;
+}
+
+.indicators span {
+  cursor: pointer;
+  height: 12px;
+  width: 12px;
+  margin: 0 6px;
+  background-color: rgba(255,255,255,0.6);
+  display: inline-block;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+.indicators span.active,
+.indicators span:hover {
+  background-color: #fd242d; /* Your primary color */
+}
+
+/* about */
+
+.about .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;   /* center all child elements horizontally */
+  text-align: center;    /* center text inside child elements */
+  padding: 1rem 1rem;   
+  border: 10px; /* vertical and horizontal spacing */
+}
+
+.about .container h3 {
+  /* font-weight: 700; */
+  font-size: 2.2    rem;
+  margin-bottom: 0.3rem;
+}
+
+.about .container p.font-size-12 {
+  font-size: 0.75rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.about .container hr.hr {
+  width: 60px;
+  border-top: 3px solid #fd242d;  /* primary color underline */
+  margin: 1rem auto 2rem;
+}
+
+.about .row.justify-content-sm-center {
+  justify-content: center !important; /* ensure row content is centered */
+}
+
+.about .col-md-11 {
+  max-width: 1040px;
+  /* auto horizontal margin not needed since parent flex centers */
+}
+
+.about .col-md-11 p.h6.font-default {
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-bottom: 0; 
+  color: #0f0e0e;
+}
+
+
+.custom-img-size {
+  width: 100%;         /* Make image take full width of its column */
+  max-width: 450px;    /* Increase max width as per your design */
+  height: auto;        /* Keep the aspect ratio */
+  border-radius: 30px;  /* Optional for rounded corners */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Optional shadow */
+  display: block;
+}
+
+/* for font size*/
+.highlight-text {
+  color: rgb(223, 49, 6);
+  font-weight: bold;
+  font-size: 23px;
+  
+}
+/* footer */
+.footer-section {
+  
+  flex-direction: column;      /* Stack everything vertically */
+  align-items: flex-start;     /* Align items to the left (or 'center' if you want centered) */
+  gap: 1.5rem;                 /* Nice spacing between sections */
+  padding: 1rem 0;
+}
+
+.social-icons {
+  display: flex;
+  gap: 1rem;                   /* Space between icons */
+}
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column;      /* Stack inputs vertically */
+  width: 100%;                 /* Full width of column */
+  gap: 0.8rem;                 /* Space between inputs */
+}
+
+
+.submit-btn {
+  align-self: flex-start;          /* Or 'center' if you want centered */
+  padding: 0.9rem 2.8rem;           /* More space for text */
+  background: #007bff;             /* Blue (change to your brand color) */
+  color: white;
+  border: none;
+  border-radius: 40px;             /* Matches curved email input */
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+  width: 200px;
+  margin-left: 50px;
+}
+
+.submit-btn:hover {
+  background: #0056b3;             /* Darker on hover */
+}
+
+
+.newsletter-form input {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.newsletter-form button {
+  align-self: flex-start;      /* Button aligns to left (or 'center' for centered) */
+  padding: 0.8rem 1.2rem;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.success {
+  color: green;
+  margin-top: 0.5rem;
+}
+
+.footer {
+  background-color: #232331; /* Dark background matching navbar dark */
+  color: #f8f9fa;
+  font-family: 'Roboto Condensed', sans-serif;
+  padding-top: 2rem;
+  padding-bottom: 1rem;
+}
+
+
+
+.footer-section h4 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #fd242d; /* primary color underline */
+  padding-bottom: 0.5rem;
+}
+
+.footer-section p,
+.footer-section ul {
+  font-weight: 300;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.footer-section ul li {
+  margin-bottom: 0.4rem;
+}
+
+.social-icons {
+  margin-bottom: 1rem;
+}
+
+.social-link {
+  color: #f8f9fa;
+  margin-right: 1rem;
+  font-size: 1.5rem;
+  transition: color 0.3s;
+  display: inline-block;
+}
+
+.social-link:hover {
+  color: #fd242d;
+}
+
+/* Newsletter form styles */
+.newsletter-form {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 300px;
+}
+
+.newsletter-form input[type="email"] {
+  flex: 1;
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  border: none;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.newsletter-form button {
+  background-color: #fd242d;
+  border: none;
+  padding: 0 1rem;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+}
+
+.newsletter-form button:hover {
+  background-color: #96161f;
+}
+
+/* Divider */
+.footer hr {
+  border-color: #444857;
+  margin: 2rem 0 1rem;
+}
+
+/* Footer bottom text */
+.footer-bottom {
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+.footer-bottom a {
+  color: #fd242d;
+  text-decoration: none;
+  margin: 0 0.5rem;
+}
+
+.footer-bottom a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+  .footer-top {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-section {
+    margin-bottom: 2rem;
+  }
+  .newsletter-form {
+    margin: 0 auto;
+  }
+}
+
+
+.container {
+  display: flex;
+  flex-wrap: wrap;          /* allow wrapping to next line */
+  justify-content: center;  /* center cards horizontally */
+  gap: 20px;                /* spacing between cards */
+}
+
+.section-card {
+  flex: 1 1 40%;            /* responsive width */
+  max-width: 500px;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;            /* align content vertically */
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.section-card img {
+  width: 100%;              /* fill card width */
+  height: 250px;            /* fixed height for all images */
+  object-fit: cover;        /* crop to fit nicely */
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.section-card {
+  flex: 1 1 40%;
+  max-width: 500px;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;        /* Centers text and image inside */
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.section-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+.section-card h2 {
+  margin-top: 0;
+  color: #2c3e50;
+  font-size: 1.5rem;
+}
+
+
+
+.section-card p {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.5;
+}
+/* Cards */
+
+ body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            width: 280px;
+            padding: 15px;
+        }
+        .card h3 {
+            color: #007bff;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .card p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        .price {
+            font-weight: bold;
+            color: #28a745;
+            font-size: 16px;
+        }
+        
+ .filter-btn {
+            margin: 5px;
+        }
+
+
+        .pump-img {
+  height: 350px;       /* adjust as needed */
+  width: 100%;
+  object-fit: cover;
+}
+
+.pump-card {
+  min-height: 350px;   /* increase vertical size */
+  width: 100%;         /* make it fill the column */
+  font-size: 1.1rem;   /* slightly larger text */
+  padding: 2rem;       /* more spacing inside */
+}

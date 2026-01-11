@@ -1,0 +1,198 @@
+<div class="container" id="container">
+    <div class="form-container signup-container">
+        <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+            <h2 class="mb-3">Create Account</h2>
+            <div class="mb-3">
+                <!-- <label for="signupUsername" class="form-label">Username</label> -->
+                <input type="text" id="signupUsername" formControlName="username" class="form-control" placeholder="Username" [ngClass]="{ 'is-invalid': submitted && signupForm.get('username')?.errors }"/>
+                <div *ngIf="submitted && signupForm.get('username')?.errors" class="invalid-feedback">
+                    <div *ngIf="signupForm.get('username')?.errors?.['required']">
+                        Username is required
+                    </div>
+                    <div *ngIf="signupForm.get('username')?.errors?.['minlength']">
+                        Username must be at least 7 characters
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <!-- <label for="firstName" class="form-label">First Name</label> -->
+                <input type="text" id="firstName" formControlName="firstName" class="form-control" placeholder="First Name" [ngClass]="{
+            'is-invalid':
+              submitted && signupForm.get('firstName')?.errors
+          }" />
+                <div *ngIf="submitted && signupForm.get('firstName')?.errors" class="invalid-feedback">
+                    <div *ngIf="signupForm.get('firstName')?.errors?.['required']">
+                        First Name is required
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <!-- <label for="lastName" class="form-label">Last Name</label> -->
+                <input type="text" id="lastName" formControlName="lastName" class="form-control" placeholder="Last Name" [ngClass]="{
+            'is-invalid': submitted && signupForm.get('lastName')?.errors
+          }" />
+                <div *ngIf="submitted && signupForm.get('lastName')?.errors" class="invalid-feedback">
+                    <div *ngIf="signupForm.get('lastName')?.errors?.['required']">
+                        Last Name is required
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <!-- <label for="signupEmail" class="form-label">Email</label> -->
+                <input type="email" id="signupEmail" formControlName="email" class="form-control" placeholder="Email" [ngClass]="{
+      'is-invalid': submitted && signupForm.get('email')?.errors
+    }" />
+                <div *ngIf="submitted && signupForm.get('email')?.errors" class="invalid-feedback">
+                    <div *ngIf="signupForm.get('email')?.errors?.['required']">
+                        Email is required
+                    </div>
+                    <div *ngIf="signupForm.get('email')?.errors?.['email']">
+                        Email must be valid
+                    </div>
+                </div>
+            </div>
+<!-- Password Input -->
+<div class="mb-3">
+  <input
+    type="password"
+    id="signupPassword"
+    formControlName="password"
+    placeholder="Password"
+    class="form-control"
+    (input)="onPasswordInput($event)"
+    [ngClass]="{
+      'is-invalid': submitted && signupForm.get('password')?.errors
+    }"
+  />
+
+  <!-- Password Strength Bars -->
+<div *ngIf="passwordTyping" class="d-flex mt-2">
+  <div
+    class="flex-fill me-1"
+    [style.backgroundColor]="passwordStrength >= 1 ? '#dc3545' : '#e0e0e0'"
+    style="height: 8px; border-radius: 2px;"
+  ></div>
+  <div
+    class="flex-fill me-1"
+    [style.backgroundColor]="passwordStrength >= 2 ? '#ffc107' : '#e0e0e0'"
+    style="height: 8px; border-radius: 2px;"
+  ></div>
+  <div
+    class="flex-fill"
+    [style.backgroundColor]="passwordStrength >= 3 ? '#28a745' : '#e0e0e0'"
+    style="height: 8px; border-radius: 2px;"
+  ></div>
+</div>
+
+<!-- Labels -->
+<!-- <div *ngIf="passwordTyping" class="d-flex justify-content-between mt-1 text-muted" style="font-size: 12px;">
+  <span>Weak</span>
+  <span>Good</span>
+  <span>Strong</span>
+</div> -->
+
+</div>
+
+
+  <div class="mb-3">
+    <input
+      type="password"
+      id="confirmPassword"
+      formControlName="confirmPassword"
+      placeholder="Confirm Password"
+      class="form-control"
+      [ngClass]="{
+        'is-invalid':
+          submitted &&
+          (signupForm.get('confirmPassword')?.errors ||
+            signupForm.errors?.['mismatch'])
+      }"
+    />
+    <div *ngIf="
+        submitted &&
+        (signupForm.get('confirmPassword')?.errors ||
+          signupForm.errors?.['mismatch'])
+      " class="invalid-feedback">
+      <div *ngIf="signupForm.get('confirmPassword')?.errors?.['required']">
+        Confirm Password is required
+      </div>
+      <div *ngIf="signupForm.errors?.['mismatch']">
+        Passwords do not match
+      </div>
+    </div>
+  </div>
+
+            <button type="submit" class="btn btn-outline-light rounded-pill Bn" style="border-radius: 20px;">Sign Up</button>
+            <p class="mt-3">
+                Already have an account? <a routerLink="/login" style="color: rgb(247, 10, 227);">Login</a>
+            </p>
+        </form>
+    </div>
+<!-- ----------------------------------------------------------------------- -->
+    <div class="form-container login-container">
+        <form [formGroup]="loginForm" (ngSubmit)="login()">
+            <h1 class="mb-4">Login</h1>
+            <div class="mb-3">
+                <!-- <label for="loginUsername" class="form-label">Username</label> -->
+                <input type="text" id="loginUsername" formControlName="username" class="form-control" placeholder="Username" [ngClass]="{
+            'is-invalid':
+              submitted && loginForm.get('username')?.errors
+          }" />
+                <div *ngIf="submitted && loginForm.get('username')?.errors" class="invalid-feedback">
+                    <div *ngIf="loginForm.get('username')?.errors?.['required']">
+                        Username is required
+                    </div>
+                    <div *ngIf="loginForm.get('username')?.errors?.['minlength']">
+                        Username must be at least 3 characters
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <!-- <label for="loginPassword" class="form-label">Password</label> -->
+                <input type="password" id="loginPassword" formControlName="password" class="form-control" placeholder="Password" [ngClass]="{
+            'is-invalid': submitted && loginForm.get('password')?.errors
+          }" />
+                <div *ngIf="submitted && loginForm.get('password')?.errors" class="invalid-feedback">
+                    <div *ngIf="loginForm.get('password')?.errors?.['required']">
+                        Password is required
+                    </div>
+                    <div *ngIf="loginForm.get('password')?.errors?.['minlength']">
+                        Password must be at least 6 characters
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-outline-light rounded-pill Bn">Login</button>
+            <p class="mt-3">
+                Don't have an account? <a routerLink="/signup">Sign Up</a>
+            </p>
+        </form>
+    </div>
+
+    <div class="overlay-container">
+        <div class="overlay">
+            <div class="overlay-panel overlay-left">
+                <h1 class="mb-3">Welcome Back!</h1>
+                <p class="mb-4">
+                    To keep connected with us, please login with your personal info
+                </p>
+                <button class="btn btn-outline-light rounded-pill ghost" id="login"
+                    (click)="togglePanel()">Sign In</button>
+            </div>
+
+            <div class="overlay-panel overlay-right">
+                <h1 class="mb-3">Hello, Friend!</h1>
+                <p class="mb-4">
+                    Enter your personal details and start your journey with us
+                </p>
+                <button class="btn btn-outline-light rounded-pill ghost" id="signup" (click)="togglePanel()">
+                    Sign Up
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
